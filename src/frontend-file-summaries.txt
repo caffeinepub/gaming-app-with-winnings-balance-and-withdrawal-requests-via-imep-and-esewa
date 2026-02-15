@@ -1,0 +1,22 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring neon green (primary) and orange (secondary) arcade theme on dark background with custom arcade-glow utility classes.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup including new admin eSewa settings route, all protected by authentication and admin guards.",
+  "frontend/src/components/layout/Header.tsx": "Responsive header component with navigation menu including admin eSewa settings link in dropdown, using the correct useIsAdmin hook from useQueries.",
+  "frontend/src/components/layout/AppShell.tsx": "Shared layout wrapper component providing consistent container, padding, and optional title/description for all main pages.",
+  "frontend/src/components/auth/RequireAuth.tsx": "Authentication guard component that displays a sign-in prompt for unauthenticated users and renders children only when authenticated.",
+  "frontend/src/components/auth/RequireAdmin.tsx": "Admin authorization guard component that checks admin status and displays access denied screen for non-admin users.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "Modal dialog that prompts new users to enter their name on first login, using the authorization component's profile APIs with non-dismissible dialog (showCloseButton=false).",
+  "frontend/src/pages/GamesPage.tsx": "Games page displaying Coin Flip and Dice Roll games with rules, input controls, current balance, and play buttons that update balance on win.",
+  "frontend/src/pages/WalletPage.tsx": "Wallet page showing current balance and transaction history table with type, amount, status, and timestamp for all user transactions.",
+  "frontend/src/pages/WithdrawPage.tsx": "Withdrawal request form page for eSewa-only withdrawals with fixed method field, balance validation, and 5-minute payout target messaging.",
+  "frontend/src/pages/WithdrawalsPage.tsx": "User withdrawals history page displaying eSewa withdrawal requests with status badges, payout progress indicators, and failure/success details from esewaPayoutAttempt.",
+  "frontend/src/pages/AdminWithdrawalsPage.tsx": "Admin page for managing eSewa withdrawal requests with approve-and-initiate-payout action, payout status visibility (in-progress/succeeded/failed), and failed status filter support.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for user profile operations (get/save caller profile) and admin status check using the authorization component.",
+  "frontend/src/hooks/useGames.ts": "React Query hooks for game operations (play coin flip, play dice roll) and fetching balance, game results, and transaction history with automatic cache invalidation.",
+  "frontend/src/hooks/useWithdrawals.ts": "React Query hooks for user withdrawal operations including fetching withdrawal history and creating new withdrawal requests with balance updates.",
+  "frontend/src/hooks/useAdminWithdrawals.ts": "React Query hooks for admin withdrawal management including fetching all requests, updating status, and approving with payout initiation.",
+  "frontend/src/utils/masking.ts": "Utility functions for masking destination account identifiers (showing last 4 characters) and formatting timestamps and amounts for display.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family, extended color tokens, custom border radius, and arcade-themed design system.",
+  "frontend/src/pages/AdminEsewaSettingsPage.tsx": "Admin-only settings page for configuring eSewa merchant payout API credentials (merchantId, username, password, apiEndpoint) with secure storage notice.",
+  "frontend/src/hooks/useEsewaConfig.ts": "React Query hooks for admin-only eSewa merchant configuration management (get and save config)."
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T02:39:32.327Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Restrict withdrawal creation to eSewa only (remove/disable IMEP everywhere): backend must reject non-eSewa withdrawal methods, and frontend must not present IMEP as an option.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/WithdrawPage.tsx",
+          "frontend/src/pages/WithdrawalsPage.tsx",
+          "frontend/src/pages/AdminWithdrawalsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/WithdrawPage.tsx",
+          "frontend/src/pages/WithdrawalsPage.tsx",
+          "frontend/src/pages/AdminWithdrawalsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Add an eSewa payout processing workflow that targets completing an approved withdrawal within 5 minutes by initiating an official eSewa Merchant Payout/Disbursement API call when an admin approves a withdrawal, persisting the payout attempt metadata, and automatically updating the withdrawal to paid (or a failure state) based on the API result.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useAdminWithdrawals.ts",
+          "frontend/src/pages/AdminWithdrawalsPage.tsx",
+          "frontend/src/pages/WithdrawalsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useAdminWithdrawals.ts",
+          "frontend/src/pages/AdminWithdrawalsPage.tsx",
+          "frontend/src/pages/WithdrawalsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement admin-only configuration and management for eSewa payout integration (credentials + endpoint details), stored in-canister, with a minimal admin UI to view/update the configuration and to run a connectivity/test call if supported by the eSewa API.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useEsewaConfig.ts",
+          "frontend/src/pages/AdminEsewaSettingsPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/Header.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useEsewaConfig.ts",
+          "frontend/src/pages/AdminEsewaSettingsPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/Header.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Update user-facing copy across withdrawal-related UI to clearly communicate that withdrawals are via eSewa only and that payout completion is targeted within 5 minutes after approval (without guaranteeing timing).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/WithdrawPage.tsx",
+          "frontend/src/pages/WithdrawalsPage.tsx",
+          "frontend/src/pages/AdminWithdrawalsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/WithdrawPage.tsx",
+          "frontend/src/pages/WithdrawalsPage.tsx",
+          "frontend/src/pages/AdminWithdrawalsPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/http-outcalls/outcall.mo",
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useAdminWithdrawals.ts",
+    "frontend/src/hooks/useEsewaConfig.ts",
+    "frontend/src/pages/AdminEsewaSettingsPage.tsx",
+    "frontend/src/pages/AdminWithdrawalsPage.tsx",
+    "frontend/src/pages/WithdrawPage.tsx",
+    "frontend/src/pages/WithdrawalsPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

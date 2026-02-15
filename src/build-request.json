@@ -1,0 +1,107 @@
+{
+  "kind": "build_request",
+  "title": "Add eSewa-only withdrawals with 5-minute payout target",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Restrict withdrawal creation to eSewa only (remove/disable IMEP everywhere): backend must reject non-eSewa withdrawal methods, and frontend must not present IMEP as an option.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-11",
+          "msg-18"
+        ],
+        "quotes": [
+          "Withdrawal money in esawa only 5 minutes this features add in this app",
+          "Start building"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In the Withdraw Funds form, the withdrawal method UI no longer offers IMEP and defaults to/only supports eSewa.",
+        "Calling the backend createWithdrawalRequest with method=#imepay (or any non-eSewa value) traps with a clear English error message.",
+        "Withdrawal history and admin withdrawals views continue to display eSewa withdrawals correctly without showing IMEP anywhere."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add an eSewa payout processing workflow that targets completing an approved withdrawal within 5 minutes by initiating an official eSewa Merchant Payout/Disbursement API call when an admin approves a withdrawal, persisting the payout attempt metadata, and automatically updating the withdrawal to paid (or a failure state) based on the API result.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-11"
+        ],
+        "quotes": [
+          "Withdrawal money in esawa only 5 minutes this features add in this app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When an admin approves a pending withdrawal, the backend initiates an eSewa disbursement request (HTTP outcall) using configured eSewa credentials and endpoint settings.",
+        "The backend persists payout attempt metadata per withdrawal (at minimum: initiation timestamp, last attempt timestamp, attempt count, last error/message, and any eSewa reference/transaction id returned).",
+        "Within 5 minutes of approval (subject to eSewa API availability), the backend either (a) updates the withdrawal status to paid on confirmed success or (b) records a failure outcome that is visible to admins (and does not incorrectly mark as paid).",
+        "Admin UI shows, for each approved withdrawal, whether payout is in-progress vs succeeded vs failed, including the latest message/reference id when available.",
+        "User-facing withdrawals list reflects the final outcome (paid vs not paid) and does not claim payment succeeded unless confirmed."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement admin-only configuration and management for eSewa payout integration (credentials + endpoint details), stored in-canister, with a minimal admin UI to view/update the configuration and to run a connectivity/test call if supported by the eSewa API.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-11"
+        ],
+        "quotes": [
+          "Withdrawal money in esawa only 5 minutes this features add in this app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes admin-guarded methods to set and get eSewa payout configuration (do not expose secrets to non-admin users).",
+        "Frontend provides an admin-only settings area/page/section to edit the eSewa configuration values and save them successfully.",
+        "If configuration is missing, payout initiation fails fast with a clear English error visible to admins (and is recorded in payout attempt metadata)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Update user-facing copy across withdrawal-related UI to clearly communicate that withdrawals are via eSewa only and that payout completion is targeted within 5 minutes after approval (without guaranteeing timing).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-11"
+        ],
+        "quotes": [
+          "Withdrawal money in esawa only 5 minutes this features add in this app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Withdraw Funds page description and helper text mention eSewa-only and the 5-minute target in English.",
+        "No withdrawal-related UI text mentions IMEP anymore.",
+        "No UI text promises guaranteed payout in 5 minutes; it must be phrased as a target/aim."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit frontend files under frontend/src/components/ui or any paths listed in frontend.immutablePaths.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Integrating IMEP or any other withdrawal method besides eSewa.",
+    "Implementing third-party authentication beyond Internet Identity.",
+    "Guaranteeing payout completion within 5 minutes regardless of eSewa downtime/network issues."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

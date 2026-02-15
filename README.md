@@ -1,2 +1,3 @@
-# gaming-app-with-winnings-balance-and-withdrawal-requests-via-imep-and-esewa
-Exported from Caffeine project: Add eSewa-only withdrawals with 5-minute payout target
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

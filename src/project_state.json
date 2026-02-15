@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "App to support withdrawals with real eSewa payouts via official eSewa Merchant Payout/Disbursement API, targeting completion within 5 minutes.",
+  "architectural_notes": [
+    "Real payouts require official eSewa Merchant Payout/Disbursement API access and credentials (merchant code, secret key, payout endpoint); without these the app can only record withdrawal requests and rely on manual admin marking as paid.",
+    "Implement payout workflow to attempt disbursement via eSewa and track status (pending/sent/failed) with a 5-minute target SLA."
+  ],
+  "known_issues": [
+    "Build/integration attempts for eSewa payout feature have failed/been unable to complete; integration is blocked without concrete eSewa payout API credentials and endpoint details."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-restrict-withdrawal-creation-to-esewa-only-remove-disable-imep-everywhere-backend-must-reject-non-esewa-withdrawal-methods-and-frontend-must-not-present-imep-as-an-option",
+      "title": "Restrict withdrawal creation to eSewa only (remove/disable IMEP everywhere): backend must reject non-eSewa withdrawal methods, and frontend must not present IMEP as an option.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-esewa-payout-processing-workflow-that-targets-completing-an-approved-withdrawal-within-5-minutes-by-initiating-an-official-esewa-merchant-payout-disbursement-api-call-when-an-admin-approves-a-withdrawal-persisting-the-payout-attempt-metadata-and-automatically-updating-the-withdrawal-to-paid-or-a-failure-state-based-on-the-api-result",
+      "title": "Add an eSewa payout processing workflow that targets completing an approved withdrawal within 5 minutes by initiating an official eSewa Merchant Payout/Disbursement API call when an admin approves a withdrawal, persisting the payout attempt metadata, and automatically updating the withdrawal to paid (or a failure state) based on the API result.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-admin-only-configuration-and-management-for-esewa-payout-integration-credentials-endpoint-details-stored-in-canister-with-a-minimal-admin-ui-to-view-update-the-configuration-and-to-run-a-connectivity-test-call-if-supported-by-the-esewa-api",
+      "title": "Implement admin-only configuration and management for eSewa payout integration (credentials + endpoint details), stored in-canister, with a minimal admin UI to view/update the configuration and to run a connectivity/test call if supported by the eSewa API.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-user-facing-copy-across-withdrawal-related-ui-to-clearly-communicate-that-withdrawals-are-via-esewa-only-and-that-payout-completion-is-targeted-within-5-minutes-after-approval-without-guaranteeing-timing",
+      "title": "Update user-facing copy across withdrawal-related UI to clearly communicate that withdrawals are via eSewa only and that payout completion is targeted within 5 minutes after approval (without guaranteeing timing).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Integrate official eSewa Merchant Payout (Disbursement) API to send real money to users’ eSewa wallets, with target payout processing time within 5 minutes.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Add eSewa-only withdrawals with 5-minute payout target",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

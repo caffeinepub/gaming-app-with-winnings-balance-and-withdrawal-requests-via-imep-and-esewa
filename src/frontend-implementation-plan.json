@@ -1,0 +1,118 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "eSewa-only withdrawals UI, admin payout status, and eSewa config management",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Remove IMEP from all withdrawal-related UI and ensure withdrawal creation only supports eSewa.",
+      "acceptanceCriteria": [
+        "In the Withdraw Funds form, the withdrawal method UI no longer offers IMEP and defaults to/only supports eSewa.",
+        "Calling the backend createWithdrawalRequest with method=#imepay (or any non-eSewa value) traps with a clear English error message.",
+        "Withdrawal history and admin withdrawals views continue to display eSewa withdrawals correctly without showing IMEP anywhere."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WithdrawPage.tsx",
+          "operation": "modify",
+          "description": "Update the Withdraw Funds form to be eSewa-only: remove the method selector (or make it a fixed/disabled eSewa field), default the method state to WithdrawalMethod.esewa, and ensure submission always passes eSewa. Also remove any IMEP-related UI text. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/WithdrawalsPage.tsx",
+          "operation": "modify",
+          "description": "Update the user withdrawal history table to display method as eSewa without any IMEP branching or text, and ensure status rendering still works with eSewa-only withdrawals. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminWithdrawalsPage.tsx",
+          "operation": "modify",
+          "description": "Update the admin withdrawals table and details dialog to show method as eSewa without any IMEP branching or text. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Show admin payout initiation on approval and surface payout progress/success/failure states in admin and user withdrawal views.",
+      "acceptanceCriteria": [
+        "When an admin approves a pending withdrawal, the backend initiates an eSewa disbursement request (HTTP outcall) using configured eSewa credentials and endpoint settings.",
+        "The backend persists payout attempt metadata per withdrawal (at minimum: initiation timestamp, last attempt timestamp, attempt count, last error/message, and any eSewa reference/transaction id returned).",
+        "Within 5 minutes of approval (subject to eSewa API availability), the backend either (a) updates the withdrawal status to paid on confirmed success or (b) records a failure outcome that is visible to admins (and does not incorrectly mark as paid).",
+        "Admin UI shows, for each approved withdrawal, whether payout is in-progress vs succeeded vs failed, including the latest message/reference id when available.",
+        "User-facing withdrawals list reflects the final outcome (paid vs not paid) and does not claim payment succeeded unless confirmed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAdminWithdrawals.ts",
+          "operation": "modify",
+          "description": "Add an admin mutation that approves and initiates the eSewa payout using the existing backend capability (approveAndInitiateEsewaPayout). Keep the existing status update mutation for reject/failure flows that are explicitly admin-driven. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminWithdrawalsPage.tsx",
+          "operation": "modify",
+          "description": "Change the pending->approve action to call the new approve-and-initiate payout mutation (instead of directly setting status). Add payout visibility for approved/failed/paid withdrawals using WithdrawalRequest.esewaPayoutAttempt + WithdrawalStatus (e.g., approved + no responseTimestamp => in-progress; paid => succeeded; failed => failed). Display latest responseStatus and responseTimestamp when present. Include 'failed' in filters/badges if not currently shown. Use existing admin gating patterns (authorization component via RequireAdmin) and handle backend trap errors with clear English toasts; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/WithdrawalsPage.tsx",
+          "operation": "modify",
+          "description": "Update user-facing withdrawals list to better reflect final outcomes: include styling for 'failed' status, and (when available) show a small secondary line for payout outcome/details derived from esewaPayoutAttempt without claiming success unless status is 'paid'. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add an admin-only eSewa payout configuration UI to view/update stored credentials and endpoint details, plus a basic test action.",
+      "acceptanceCriteria": [
+        "Backend exposes admin-guarded methods to set and get eSewa payout configuration (do not expose secrets to non-admin users).",
+        "Frontend provides an admin-only settings area/page/section to edit the eSewa configuration values and save them successfully.",
+        "If configuration is missing, payout initiation fails fast with a clear English error visible to admins (and is recorded in payout attempt metadata)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useEsewaConfig.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for admin-only eSewa config management: fetch current config (getEsewaMerchantConfig) and save updates (setEsewaMerchantConfig), plus a simple 'test' action that re-fetches config and surfaces success/failure in the UI. Use authorization component frontend patterns for handling admin-only data access and trap errors; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminEsewaSettingsPage.tsx",
+          "operation": "create",
+          "description": "Create an admin-only settings page/section to view/edit eSewa config fields (username, password, merchantId, apiEndpoint) with save and a basic 'Test connectivity' action that triggers the test hook and shows results in English (without exposing secrets beyond this admin-only area). Use authorization component admin gating via RequireAdmin/RequireAuth patterns; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new admin eSewa settings page into routing under an admin-only route (RequireAuth + RequireAdmin), ensuring it is navigable and not orphaned. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Add an admin-only navigation entry to reach the eSewa settings area (in both desktop and mobile nav) while keeping existing admin access control behavior. Use authorization component patterns via isAdmin-driven UI; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Update withdrawal-related UI copy to eSewa-only and communicate a 5-minute payout target (not a guarantee).",
+      "acceptanceCriteria": [
+        "Withdraw Funds page description and helper text mention eSewa-only and the 5-minute target in English.",
+        "No withdrawal-related UI text mentions IMEP anymore.",
+        "No UI text promises guaranteed payout in 5 minutes; it must be phrased as a target/aim."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WithdrawPage.tsx",
+          "operation": "modify",
+          "description": "Rewrite all withdrawal creation copy in English to say withdrawals are via eSewa only and that payout completion is targeted within 5 minutes after admin approval (not guaranteed). Remove any IMEP mention. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/WithdrawalsPage.tsx",
+          "operation": "modify",
+          "description": "Update user-facing withdrawals page descriptions/helper text to mention eSewa-only withdrawals and the 5-minute target after approval (not guaranteed), and remove any legacy IMEP phrasing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminWithdrawalsPage.tsx",
+          "operation": "modify",
+          "description": "Update admin-facing copy to reflect that approval initiates an eSewa payout and that completion is targeted within 5 minutes (not guaranteed), and ensure no IMEP text remains. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

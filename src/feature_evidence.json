@@ -1,0 +1,94 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-restrict-withdrawal-creation-to-esewa-only-remove-disable-imep-everywhere-backend-must-reject-non-esewa-withdrawal-methods-and-frontend-must-not-present-imep-as-an-option",
+      "featureTitle": "Restrict withdrawal creation to eSewa only (remove/disable IMEP everywhere): backend must reject non-eSewa withdrawal methods, and frontend must not present IMEP as an option.",
+      "files": [
+        "frontend/src/pages/AdminWithdrawalsPage.tsx",
+        "frontend/src/pages/WithdrawPage.tsx",
+        "frontend/src/pages/WithdrawalsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-esewa-payout-processing-workflow-that-targets-completing-an-approved-withdrawal-within-5-minutes-by-initiating-an-official-esewa-merchant-payout-disbursement-api-call-when-an-admin-approves-a-withdrawal-persisting-the-payout-attempt-metadata-and-automatically-updating-the-withdrawal-to-paid-or-a-failure-state-based-on-the-api-result",
+      "featureTitle": "Add an eSewa payout processing workflow that targets completing an approved withdrawal within 5 minutes by initiating an official eSewa Merchant Payout/Disbursement API call when an admin approves a withdrawal, persisting the payout attempt metadata, and automatically updating the withdrawal to paid (or a failure state) based on the API result.",
+      "files": [
+        "frontend/src/hooks/useAdminWithdrawals.ts",
+        "frontend/src/pages/AdminWithdrawalsPage.tsx",
+        "frontend/src/pages/WithdrawalsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-admin-only-configuration-and-management-for-esewa-payout-integration-credentials-endpoint-details-stored-in-canister-with-a-minimal-admin-ui-to-view-update-the-configuration-and-to-run-a-connectivity-test-call-if-supported-by-the-esewa-api",
+      "featureTitle": "Implement admin-only configuration and management for eSewa payout integration (credentials + endpoint details), stored in-canister, with a minimal admin UI to view/update the configuration and to run a connectivity/test call if supported by the eSewa API.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/hooks/useEsewaConfig.ts",
+        "frontend/src/pages/AdminEsewaSettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-user-facing-copy-across-withdrawal-related-ui-to-clearly-communicate-that-withdrawals-are-via-esewa-only-and-that-payout-completion-is-targeted-within-5-minutes-after-approval-without-guaranteeing-timing",
+      "featureTitle": "Update user-facing copy across withdrawal-related UI to clearly communicate that withdrawals are via eSewa only and that payout completion is targeted within 5 minutes after approval (without guaranteeing timing).",
+      "files": [
+        "frontend/src/pages/AdminWithdrawalsPage.tsx",
+        "frontend/src/pages/WithdrawPage.tsx",
+        "frontend/src/pages/WithdrawalsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T02:39:32.324Z",
+  "summary": "The diff implements eSewa-only selection in the Withdraw form UI, adds an admin eSewa settings page + hooks, introduces new withdrawal status (#failed) and a minimal `esewaPayoutAttempt` field, and wires frontend to call `approveAndInitiateEsewaPayout`. However, key backend requirements for rejecting non-eSewa methods with a clear trap, performing real eSewa HTTP payout outcalls on approval, persisting full payout-attempt metadata, and providing an admin connectivity/test call are not evidenced in the provided diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend must reject non-eSewa withdrawal methods and trap with a clear English error message when createWithdrawalRequest is called with method=#imepay (or any non-eSewa value).",
+      "reason": "The diff shows `WithdrawalMethod = { #esewa }` but does not show `createWithdrawalRequest` performing an explicit runtime check/trap with a clear English message. Additionally, the migration maps old `#imepay` to `#esewa` rather than rejecting.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "On admin approval, initiate an official eSewa Merchant Payout/Disbursement API HTTP outcall using configured credentials/endpoints, and automatically update withdrawal status to paid or failure based on API result within ~5 minutes (subject to API availability).",
+      "reason": "No concrete backend implementation of an eSewa disbursement HTTP outcall and status transition logic is shown. While `OutCall` is imported and the frontend calls `approveAndInitiateEsewaPayout`, the backend method body/logic to perform the outcall and update statuses is not evidenced in the truncated diff.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useAdminWithdrawals.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Persist payout attempt metadata per withdrawal (initiation timestamp, last attempt timestamp, attempt count, last error/message, and any eSewa reference/transaction id returned).",
+      "reason": "The implemented `EsewaPayoutAttempt` only includes `requestTimestamp`, `responseTimestamp`, and `responseStatus`. It does not include attempt count, last attempt timestamp (distinct from initiation), last error/message, or any reference/transaction id.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Admin UI must show payout state (in-progress vs succeeded vs failed) and latest message/reference id when available; user-facing withdrawals list must reflect final outcome and not claim success unless confirmed.",
+      "reason": "Some UI changes for failed/approved/paid statuses are visible, but there is no evidence of reference/transaction id support, and the backend confirmation-driven transition to paid (vs manual/admin marking) is not evidenced.",
+      "evidence": [
+        "frontend/src/pages/AdminWithdrawalsPage.tsx",
+        "frontend/src/pages/WithdrawalsPage.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend must expose admin-guarded methods to set/get eSewa payout configuration, stored in-canister, and not expose secrets to non-admin users.",
+      "reason": "The frontend calls `getEsewaMerchantConfig`/`setEsewaMerchantConfig`, and the backend shows `var esewaMerchantConfig : ?EsewaMerchantConfig = null;`, but the actual admin-guarded backend method implementations and access controls are not shown in the diff excerpt.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useEsewaConfig.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Provide a connectivity/test call for the eSewa API (if supported), accessible from the minimal admin UI.",
+      "reason": "No backend test/connectivity method and no frontend UI control to run such a test call is evidenced in the added AdminEsewaSettingsPage (it only saves configuration).",
+      "evidence": [
+        "frontend/src/pages/AdminEsewaSettingsPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "If configuration is missing, payout initiation must fail fast with a clear English error visible to admins and recorded in payout attempt metadata.",
+      "reason": "No backend payout initiation logic is shown; therefore no evidence of fail-fast behavior, admin-visible English error propagation, or recording the error into payout-attempt metadata.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Withdraw Funds page description and helper text must mention eSewa-only and the 5-minute target after approval (without guaranteeing timing).",
+      "reason": "WithdrawalsPage includes the 5-minute target text, but the Withdraw Funds page’s AppShell description is only 'Request a withdrawal to your eSewa account' and the helper text says 'All withdrawals are processed via eSewa' without mentioning the 5-minute target.",
+      "evidence": [
+        "frontend/src/pages/WithdrawPage.tsx",
+        "frontend/src/pages/WithdrawalsPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Data migration that converts legacy IMEP withdrawals to eSewa automatically.",
+      "reason": "The BuildRequest requires removing/disable IMEP going forward, but does not request converting historical IMEP records into eSewa during migration.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/hooks/useAdminWithdrawals.ts",
+    "frontend/src/hooks/useEsewaConfig.ts",
+    "frontend/src/pages/AdminEsewaSettingsPage.tsx",
+    "frontend/src/pages/AdminWithdrawalsPage.tsx",
+    "frontend/src/pages/WithdrawPage.tsx",
+    "frontend/src/pages/WithdrawalsPage.tsx",
+    "project_state.json"
+  ]
+}
